@@ -1,0 +1,11 @@
+.env*
+.git/
+.openai/
+.vercel/
+dist/server/
+drizzle/
+node_modules/
+program/
+public/
+render_art.py
+scripts/test-*.mjs

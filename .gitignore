@@ -1,0 +1,8 @@
+/dist/server/
+/public/
+/.vercel/
+/node_modules/
+/program/target/
+/program/client/node_modules/
+.vercel
+.env*

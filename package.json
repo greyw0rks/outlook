@@ -1,0 +1,7 @@
+{
+  "name": "outlook",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "22.x"},
+  "scripts": {"build": "node scripts/build-vercel.mjs", "test": "node scripts/test-markets.mjs && node scripts/test-challenges.mjs"}
+}
