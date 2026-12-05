@@ -13,5 +13,6 @@ for (const file of paths) {
 await mkdir("dist/server",{recursive:true});
 const source=await readFile("worker/challenges.mjs","utf8");
 const market=(await readFile("worker/market-feed.mjs","utf8")).replace(/^export \{.*\};$/m,"");
-const worker=source.replace(/^import .*from "\.\/market-feed\.mjs";$/m,"");
-await writeFile("dist/server/index.js", "const ASSETS = " + JSON.stringify(assets) + ";\n" + market + "\n" + worker);
+const events=(await readFile("worker/event-feed.mjs","utf8")).replace(/^export \{.*\};$/m,"");
+const worker=source.replace(/^import .*from "\.\/(?:market-feed|event-feed)\.mjs";$/gm,"");
+await writeFile("dist/server/index.js", "const ASSETS = " + JSON.stringify(assets) + ";\n" + market + "\n" + events + "\n" + worker);

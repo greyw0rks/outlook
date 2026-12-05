@@ -1,4 +1,5 @@
 import { marketResponse, challengeEvidence, challengeWindow } from "./market-feed.mjs";
+import { eventResponse } from "./event-feed.mjs";
 const DAY = 86400000;
 const CHALLENGE_QUESTION="Will SOL/USD close above its opening price for this round?";
 const metrics=new Set(["xp","points","wins"]);
@@ -155,6 +156,10 @@ export default {
   async fetch(request,env){
     const url=new URL(request.url);
     if(url.pathname==="/api/markets"&&request.method==="GET")return marketResponse(request);
+    if(url.pathname==="/api/event-markets"&&request.method==="GET"){
+      try{return await eventResponse(request,env.DB);}
+      catch{return json({error:"The event market service is temporarily unavailable."},503);}
+    }
     if(url.pathname==="/api/challenges"||url.pathname.startsWith("/api/challenges/")){
       try{return await api(request,env.DB,url,request.headers.get("oai-authenticated-user-id"));}
       catch(error){if(error.status)return json({error:error.message},error.status);console.error("Challenge request failed",error);return json({error:"Challenge service is temporarily unavailable."},503);}

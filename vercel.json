@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "node scripts/build-vercel.mjs",
   "outputDirectory": "public",
+  "crons": [{"path":"/api/event-markets","schedule":"0 16 * * *"}],
   "headers": [
     {"source":"/api/markets","headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}
   ]

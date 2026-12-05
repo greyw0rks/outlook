@@ -11,7 +11,7 @@
   const brier=(probability,outcome)=>(probability/100-Number(outcome))**2;
   function stats(state){
     const rows=Object.values(state.predictions);
-    const resolved=rows.filter(m=>m.outcome!==null);
+    const resolved=rows.filter(m=>typeof m.outcome==="boolean");
     const wins=resolved.filter(m=>m.probability!==50&&(m.probability>50)===m.outcome).length;
     return {count:rows.length,settled:resolved.length,wins,accuracy:resolved.length?Math.round(wins/resolved.length*100):null,
       brier:resolved.length?resolved.reduce((sum,m)=>sum+brier(m.probability,m.outcome),0)/resolved.length:null,
@@ -21,7 +21,9 @@
     let changed=false;
     for(const market of markets){
       const record=state.predictions[market.id];
-      if(record&&market.status==="resolved"&&record.outcome===null){record.outcome=market.outcome;changed=true;}
+      if(!record||record.outcome!==null||record.status==="invalid")continue;
+      if(market.status==="resolved"&&typeof market.outcome==="boolean"){record.outcome=market.outcome;changed=true;}
+      if(market.status==="invalid"){record.status="invalid";changed=true;}
     }
     if(changed)save(state);
   }
